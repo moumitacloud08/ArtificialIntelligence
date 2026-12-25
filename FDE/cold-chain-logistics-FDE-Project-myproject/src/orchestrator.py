@@ -44,6 +44,10 @@ class AgentState(TypedDict):
 
 AGENT_LLM_SETTING = os.getenv("Agent_llm", "OLLAMA").strip().upper()
 
+#ChatOpenAI is a LangChain class that provides an interface to OpenAI's chat models.
+#It allows your Python application to communicate with an OpenAI model
+#temperature=0: Makes the output more deterministic and less random.
+#For example, when asking a question about a database query, you generally want consistent and predictable results rather than creative answers.
 if AGENT_LLM_SETTING == "OPENAI":
     print("🤖 Brain Mode: Utilizing Cloud OpenAI Reasoner (gpt-4o)...")
     from langchain_openai import ChatOpenAI
